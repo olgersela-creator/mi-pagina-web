@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matriz Legal SSO 2026 — Conservas Isabel Ecuatoriana</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  :root {
+    --blue:    #1c6fcf;
+    --blue-lt: #e8f0fb;
+    --blue-md: #3a82d8;
+    --navy:    #1a2b45;
+    --green:   #1a7a4a;
+    --green-lt:#e6f5ed;
+    --yellow:  #c47e00;
+    --yellow-lt:#fef7e5;
+    --red:     #c0392b;
+    --red-lt:  #fdecea;
+    --bg:      #f4f6f9;
+    --surface: #ffffff;
+    --border:  #e2e6ed;
+    --border2: #cdd3dc;
+    --text:    #1a2333;
+    --text2:   #52637a;
+    --text3:   #8a9bb0;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── HEADER ── */
+  .app-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 28px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: var(--blue);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: .5px;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text3);
+    font-weight: 400;
+  }
+
+  .header-divider {
+    width: 1px; height: 28px;
+    background: var(--border);
+    margin: 0 6px;
+  }
+
+  .app-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    letter-spacing: .3px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── NAV ── */
+  .nav-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 28px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    padding: 13px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color .15s, border-color .15s;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-tab:hover { color: var(--blue); }
+  .nav-tab.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+
+  .tab-count {
+    font-size: 11px;
+    background: var(--blue-lt);
+    color: var(--blue);
+    border-radius: 10px;
+    padding: 1px 7px;
+    font-weight: 600;
+  }
+  .nav-tab.active .tab-count { background: var(--blue); color: #fff; }
+
+  /* ── MAIN ── */
+  .main { padding: 24px 28px; min-height: calc(100vh - 105px); }
+
+  .page { display: none; }
+  .page.active { display: block; animation: fadeIn .18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .15s;
+    border: none;
+  }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { background: #1560b8; }
+  .btn-ghost { background: transparent; border: 1px solid var(--border2); color: var(--text2); }
+  .btn-ghost:hover { background: var(--bg); color: var(--text); }
+  .btn-success { background: var(--green); color: #fff; }
+  .btn-success:hover { background: #166040; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-icon { padding: 5px 8px; border-radius: 5px; font-size: 13px; border: 1px solid var(--border); background: var(--surface); color: var(--text2); cursor: pointer; transition: all .15s; }
+  .btn-icon:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-lt); }
+  .btn-icon-red:hover { border-color: var(--red); color: var(--red); background: var(--red-lt); }
+
+  /* ── STATS CARDS ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all .15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--blue);
+    border-radius: 10px 10px 0 0;
+  }
+  .stat-card.green::before { background: var(--green); }
+  .stat-card.yellow::before { background: #e59f00; }
+  .stat-card.red::before { background: var(--red); }
+  .stat-card:hover { border-color: var(--blue); box-shadow: 0 2px 12px rgba(28,111,207,.1); transform: translateY(-1px); }
+
+  .stat-num {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-label { font-size: 12px; color: var(--text2); font-weight: 500; margin-bottom: 2px; }
+  .stat-sub { font-size: 11px; color: var(--text3); }
+
+  /* ── SECTION HEADER ── */
+  .section-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .section-hd-left { display: flex; align-items: center; gap: 10px; }
+  .section-hd h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .record-count {
+    font-size: 12px;
+    color: var(--text3);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2px 9px;
+  }
+
+  /* ── CARD TABLE WRAPPER ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: visible;
+  }
+
+  .card-toolbar {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
+  .search-wrap input {
+    background: none; border: none; outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    width: 180px;
+  }
+  .search-wrap input::placeholder { color: var(--text3); }
+  .search-ic { color: var(--text3); font-size: 13px; }
+
+  /* ── TABLE ── */
+  .tbl-scroll { overflow-x: auto; }
+  .tbl-scroll table thead { position: relative; z-index: 100; }
+  .tbl-scroll table thead th { overflow: visible !important; }
+
+  table { width: max-content; border-collapse: collapse; font-size: 13px; }
+
+  thead tr { background: var(--bg); }
+  th {
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--text3);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  th.center { text-align: center; }
+  th.month-h {
+    text-align: center;
+    background: var(--blue-lt);
+    color: var(--blue);
+    font-size: 10px;
+    min-width: 62px;
+  }
+  .col-resizer {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 5px;
+    cursor: col-resize;
+    z-index: 10;
+    user-select: none;
+  }
+  .col-resizer:hover, .col-resizer.dragging { background: var(--blue); opacity: .5; }
+
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    color: var(--text);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: #fafbfd; }
+
+  .td-num {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text3);
+    text-align: center;
+    width: 36px;
+  }
+
+  .td-link {
+    font-weight: 500;
+    color: var(--blue);
+    cursor: pointer;
+  }
+  .td-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+  /* PCT CHIPS */
+  .pct {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+  }
+  .pct-g { background: var(--green-lt); color: var(--green); }
+  .pct-y { background: var(--yellow-lt); color: var(--yellow); }
+  .pct-r { background: var(--red-lt); color: var(--red); }
+  .pct-e { color: var(--text3); font-size: 12px; }
+
+  /* GLOBAL ROW */
+  .global-row td {
+    background: var(--navy) !important;
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 12px;
+    border-color: #2a3f5c;
+  }
+
+  /* ── DETAIL BREADCRUMB ── */
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--text2);
+  }
+  .breadcrumb a {
+    color: var(--blue);
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb-sep { color: var(--text3); }
+
+  .detail-hd {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .detail-hd h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .detail-hd p { font-size: 13px; color: var(--text2); margin-top: 2px; }
+
+  /* CELL TRUNCATE */
+  .trunc {
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .trunc.open { white-space: normal; overflow: visible; max-width: none; }
+  .trunc:hover { color: var(--blue); }
+
+  /* BADGES */
+  .badge-si { display:inline-block; background:var(--green-lt); color:var(--green); font-size:11px; font-weight:600; padding:2px 8px; border-radius:20px; }
+  .badge-no { display:inline-block; background:var(--red-lt); color:var(--red); font-size:11px; font-weight:600; padding:2px 8px; border-radius:20px; }
+
+  /* ADD ROW */
+  .add-row-foot {
+    padding: 9px 14px;
+    border-top: 1px dashed var(--border);
+    background: var(--bg);
+  }
+  .add-row-btn {
+    background: none;
+    border: 1px dashed var(--border2);
+    color: var(--text2);
+    border-radius: 5px;
+    padding: 5px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .15s;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .add-row-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-lt); }
+
+  /* ── MODAL ── */
+  .overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(26,43,69,.45);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(2px);
+  }
+  .overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 40px rgba(0,0,0,.18);
+    animation: modalIn .18s ease;
+  }
+  @keyframes modalIn { from { opacity:0; transform:scale(.97) translateY(8px); } to { opacity:1; transform:none; } }
+
+  .modal-hd {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-hd h3 { font-size: 15px; font-weight: 600; color: var(--text); }
+  .modal-close {
+    background: none; border: none; cursor: pointer;
+    color: var(--text3); font-size: 18px; line-height: 1;
+    padding: 2px 6px; border-radius: 4px;
+  }
+  .modal-close:hover { background: var(--bg); color: var(--text); }
+
+  .modal-body { padding: 20px; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-grid .span2 { grid-column: 1 / -1; }
+  .form-label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--text2); margin-bottom: 5px; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 8px 10px;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; color: var(--text);
+    outline: none; transition: border-color .15s;
+    background: var(--surface);
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(28,111,207,.08); }
+  .form-textarea { resize: vertical; min-height: 72px; }
+
+  .months-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 8px; margin-top: 14px; }
+  .month-inp-wrap label { display: block; font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--text3); margin-bottom: 4px; letter-spacing: .5px; }
+
+  .modal-ft {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end; gap: 8px;
+  }
+
+  .divider-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px;
+    color: var(--text3); margin: 18px 0 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .divider-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 20px; right: 20px;
+    background: var(--navy); color: #fff;
+    padding: 10px 18px; border-radius: 8px;
+    font-size: 13px; font-weight: 500;
+    z-index: 9999; display: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,.2);
+    animation: toastIn .2s ease;
+  }
+  @keyframes toastIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .toast.success { background: var(--green); }
+  .toast.error   { background: var(--red); }
+
+  /* ── EXCEL COLUMN FILTERS ── */
+  .th-filter {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+  }
+  .th-filter-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .th-filter-arrow {
+    font-size: 9px;
+    color: var(--text3);
+    flex-shrink: 0;
+    transition: color .15s;
+    line-height: 1;
+  }
+  .th-filter.active-filter .th-filter-arrow { color: var(--blue); }
+  .th-filter.active-filter { color: var(--blue) !important; background: var(--blue-lt) !important; }
+
+  .col-filter-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    min-width: 200px;
+    max-width: 280px;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.14);
+    z-index: 300;
+    padding: 8px 0 6px;
+    font-size: 12px;
+  }
+  .col-filter-dropdown.open { display: block; }
+  .col-filter-search {
+    margin: 0 8px 6px;
+    width: calc(100% - 16px);
+    padding: 5px 8px;
+    border: 1px solid var(--border2);
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--text);
+    outline: none;
+  }
+  .col-filter-search:focus { border-color: var(--blue); }
+  .col-filter-list {
+    max-height: 180px;
+    overflow-y: auto;
+    padding: 0 4px;
+  }
+  .col-filter-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .col-filter-item:hover { background: var(--bg); }
+  .col-filter-item input[type=checkbox] { accent-color: var(--blue); cursor: pointer; flex-shrink:0; }
+  .col-filter-item label { cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .col-filter-footer {
+    display: flex;
+    gap: 6px;
+    padding: 6px 8px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 4px;
+  }
+  .col-filter-footer button {
+    flex: 1;
+    padding: 4px 0;
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid var(--border2);
+    background: var(--bg);
+    color: var(--text2);
+    transition: all .12s;
+  }
+  .col-filter-footer button.apply { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .col-filter-footer button:hover { filter: brightness(0.95); }
+
+  /* ── MONTHLY COMPLIANCE CELL ── */
+  .month-cell-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .month-sel-btn {
+    background: none;
+    border: 1px dashed var(--border2);
+    border-radius: 4px;
+    color: var(--text3);
+    font-size: 11px;
+    padding: 2px 6px;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .month-sel-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-lt); }
+  .month-sel-btn.has-value { border-style: solid; }
+  .month-sel-btn.val-100 { background: var(--green-lt); color: var(--green); border-color: #b2ddc5; }
+  .month-sel-btn.val-75  { background: var(--yellow-lt); color: var(--yellow); border-color: #f0d08a; }
+  .month-sel-btn.val-0   { background: var(--red-lt); color: var(--red); border-color: #f0b0aa; }
+  .month-sel-btn.val-na  { background: var(--bg); color: var(--text3); border-color: var(--border2); }
+
+  /* Month picker popup */
+  .month-picker-popup {
+    display: none;
+    position: fixed;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.16);
+    z-index: 800;
+    padding: 12px;
+    min-width: 200px;
+  }
+  .month-picker-popup.open { display: block; }
+  .month-picker-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--text2);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .month-picker-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .month-picker-opt {
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border2);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    cursor: pointer;
+    text-align: center;
+    transition: all .12s;
+    background: var(--bg);
+    color: var(--text2);
+  }
+  .month-picker-opt:hover { border-color: var(--blue); background: var(--blue-lt); color: var(--blue); }
+  .month-picker-opt.opt-100 { background: var(--green-lt); color: var(--green); border-color: #b2ddc5; }
+  .month-picker-opt.opt-75  { background: var(--yellow-lt); color: var(--yellow); border-color: #f0d08a; }
+  .month-picker-opt.opt-0   { background: var(--red-lt); color: var(--red); border-color: #f0b0aa; }
+  .month-picker-opt.opt-na  { background: var(--bg); color: var(--text3); border-color: var(--border2); }
+  .month-picker-opt.selected { outline: 2px solid currentColor; outline-offset: 1px; }
+  .month-picker-clear {
+    width: 100%;
+    padding: 5px;
+    background: none;
+    border: 1px dashed var(--border2);
+    border-radius: 5px;
+    font-size: 11px;
+    color: var(--text3);
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+  }
+  .month-picker-clear:hover { border-color: var(--red); color: var(--red); background: var(--red-lt); }
+
+  /* ── MOTIVO MODAL ── */
+  .motivo-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(26,43,69,.5);
+    z-index: 900;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(3px);
+  }
+  .motivo-overlay.open { display: flex; }
+  .motivo-modal {
+    background: var(--surface);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 8px 40px rgba(0,0,0,.2);
+    animation: modalIn .18s ease;
+    overflow: hidden;
+  }
+  .motivo-hd {
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .motivo-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .motivo-icon.pct-0  { background: var(--red-lt); }
+  .motivo-icon.pct-75 { background: var(--yellow-lt); }
+  .motivo-hd h3 { font-size: 14px; font-weight: 600; color: var(--text); }
+  .motivo-hd p  { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .motivo-body { padding: 16px 18px; }
+  .motivo-body label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--text2); margin-bottom: 6px; }
+  .motivo-body textarea {
+    width: 100%; padding: 9px 11px;
+    border: 1px solid var(--border2);
+    border-radius: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; color: var(--text);
+    resize: vertical; min-height: 90px;
+    outline: none; transition: border-color .15s;
+  }
+  .motivo-body textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(28,111,207,.08); }
+  .motivo-ft {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end; gap: 8px;
+  }
+
+  /* ── CUMPLIMIENTO TOTAL FOOTER ROW ── */
+  .cum-total-row td {
+    background: var(--navy) !important;
+    color: #fff !important;
+    font-weight: 700;
+    font-size: 12px;
+    border-color: #2a3f5c !important;
+    padding: 10px 12px !important;
+    white-space: nowrap;
+  }
+  .cum-total-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .cum-total-chip {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+  }
+  .cum-total-chip.g { background: #1a7a4a; color: #fff; }
+  .cum-total-chip.y { background: #c47e00; color: #fff; }
+  .cum-total-chip.r { background: #c0392b; color: #fff; }
+  .cum-total-chip.e { color: #8a9bb0; font-weight: 400; }
+
+  /* ── TOPIC GROUP ROWS ── */
+  .topic-group-row td {
+    background: #eef2f8 !important;
+    border-bottom: 1px solid var(--border2) !important;
+    border-top: 2px solid var(--blue) !important;
+    padding: 7px 12px !important;
+    position: sticky;
+    z-index: 1;
+  }
+  .topic-group-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .topic-group-count {
+    font-size: 10px;
+    font-weight: 600;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 10px;
+    padding: 1px 7px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* ── HIERARCHY BADGE ── */
+  .hier-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .hier-1 { background:#fff3e0; color:#e65100; border-color:#ffcc80; }  /* Constitución */
+  .hier-2 { background:#e8f5e9; color:#2e7d32; border-color:#a5d6a7; }  /* Tratados */
+  .hier-3 { background:#e3f2fd; color:#1565c0; border-color:#90caf9; }  /* L. Orgánicas */
+  .hier-4 { background:#e8f0fb; color:#1c6fcf; border-color:#b0c9f0; }  /* L. Ordinarias */
+  .hier-5 { background:#f3e5f5; color:#6a1b9a; border-color:#ce93d8; }  /* Normas regionales */
+  .hier-6 { background:#fce4ec; color:#880e4f; border-color:#f48fb1; }  /* Decretos y reglamentos */
+  .hier-7 { background:#e0f7fa; color:#006064; border-color:#80deea; }  /* Ordenanzas */
+  .hier-8 { background:#fff8e1; color:#f57f17; border-color:#ffe082; }  /* Acuerdos y resoluciones */
+  .hier-x { background:var(--bg); color:var(--text3); border-color:var(--border2); }  /* otros */
+
+  /* ── LOADING OVERLAY ── */
+  #loadingOverlay {
+    position: fixed; inset: 0;
+    background: var(--bg);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  #loadingOverlay.hidden { display: none; }
+  .loading-spinner {
+    width: 36px; height: 36px;
+    border: 3px solid var(--border);
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { font-size: 14px; color: var(--text2); font-weight: 500; }
+  .loading-sub  { font-size: 12px; color: var(--text3); }
+
+  /* ── SYNC STATUS ── */
+  .sync-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    cursor: default;
+    user-select: none;
+  }
+  .sync-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--text3);
+    flex-shrink: 0;
+    transition: background .3s;
+  }
+  .sync-dot.ok    { background: var(--green); }
+  .sync-dot.error { background: var(--red); }
+  .sync-dot.syncing {
+    background: var(--yellow);
+    animation: pulse .7s infinite alternate;
+  }
+  @keyframes pulse { from { opacity:.5; } to { opacity:1; } }
+
+    .main { padding: 16px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-grid .span2 { grid-column: 1; }
+    .months-grid { grid-template-columns: repeat(4,1fr); }
+    .app-title, .header-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Cargando Matriz Legal SSO 2026…</div>
+  <div class="loading-sub">Conectando con Google Sheets</div>
+</div>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="header-left">
+    <div class="logo-mark">OL</div>
+    <div>
+      <div class="brand-name">Hola Olger</div>
+      <div class="brand-sub">Matriz de Requisitos Legales</div>
+    </div>
+    <div class="header-divider"></div>
+    <span class="app-title">Matriz Legal SSO 2026</span>
+  </div>
+  <div class="header-right">
+    <div id="syncStatus" class="sync-status" title="Estado de sincronización con Google Sheets">
+      <span class="sync-dot" id="syncDot"></span>
+      <span id="syncLabel">Sin conectar</span>
+    </div>
+    <button class="btn btn-ghost btn-sm" id="btnSync" onclick="syncManual()" title="Sincronizar con Google Sheets">⟳ Sync</button>
+    <button class="btn btn-ghost btn-sm" onclick="exportarExcel()">↓ Excel</button>
+    <button class="btn btn-primary btn-sm" onclick="abrirModalTopico()">+ Tópico</button>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-bar" id="navBar">
+  <button class="nav-tab active" onclick="goto('resumen',this)">Seguimiento Global</button>
+  <button class="nav-tab" onclick="goto('gestion-administrativa',this)">Gestión Administrativa <span class="tab-count" id="tc-gestion-administrativa">0</span></button>
+  <button class="nav-tab" onclick="goto('gestion-tecnica',this)">Gestión Técnica <span class="tab-count" id="tc-gestion-tecnica">0</span></button>
+  <button class="nav-tab" onclick="goto('talento-humano',this)">Talento Humano <span class="tab-count" id="tc-talento-humano">0</span></button>
+  <button class="nav-tab" onclick="goto('salud-trabajo',this)">Salud en el Trabajo <span class="tab-count" id="tc-salud-trabajo">0</span></button>
+  <button class="nav-tab" onclick="goto('procedimientos-operativos',this)">Procedimientos Operativos <span class="tab-count" id="tc-procedimientos-operativos">0</span></button>
+  <button class="nav-tab" onclick="goto('servicios-permanentes',this)">Servicios Permanentes <span class="tab-count" id="tc-servicios-permanentes">0</span></button>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- RESUMEN -->
+  <div class="page active" id="page-resumen">
+
+    <!-- TABLA PRIMERO -->
+    <div class="section-hd">
+      <div class="section-hd-left">
+        <h2>Cumplimiento Mensual por Tópico</h2>
+        <span class="record-count" id="topicoCount">0 tópicos</span>
+      </div>
+      <div class="search-wrap">
+        <span class="search-ic">⌕</span>
+        <input type="text" placeholder="Buscar tópico…" oninput="filterResumen(this.value)">
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:24px">
+      <div class="tbl-scroll">
+        <table id="tblResumen">
+          <thead><tr>
+            <th style="width:36px" class="center">#</th>
+            <th>Tópico Legal</th>
+            <th class="center month-h" style="min-width:80px">Total</th>
+            <th class="month-h">ENE</th><th class="month-h">FEB</th><th class="month-h">MAR</th>
+            <th class="month-h">ABR</th><th class="month-h">MAY</th><th class="month-h">JUN</th>
+            <th class="month-h">JUL</th><th class="month-h">AGO</th><th class="month-h">SEP</th>
+            <th class="month-h">OCT</th><th class="month-h">NOV</th><th class="month-h">DIC</th>
+          </tr></thead>
+          <tbody id="bodyResumen"></tbody>
+          <tfoot id="footResumen"></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- DASHBOARD ABAJO -->
+    <div class="section-hd" style="margin-bottom:12px">
+      <div class="section-hd-left">
+        <h2>Dashboard por Tópico</h2>
+        <span class="record-count">resumen visual</span>
+      </div>
+    </div>
+    <div class="stats-grid" id="statsGrid"></div>
+
+  </div>
+
+  <!-- DETAIL PAGES -->
+  <div class="page" id="page-gestion-administrativa"><div id="c-gestion-administrativa"></div></div>
+  <div class="page" id="page-gestion-tecnica"><div id="c-gestion-tecnica"></div></div>
+  <div class="page" id="page-talento-humano"><div id="c-talento-humano"></div></div>
+  <div class="page" id="page-salud-trabajo"><div id="c-salud-trabajo"></div></div>
+  <div class="page" id="page-procedimientos-operativos"><div id="c-procedimientos-operativos"></div></div>
+  <div class="page" id="page-servicios-permanentes"><div id="c-servicios-permanentes"></div></div>
+
+</main>
+
+<!-- MODAL TÓPICO -->
+<div class="overlay" id="mTopico">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-hd">
+      <h3 id="mTopicoTitle">Nuevo Tópico Legal</h3>
+      <button class="modal-close" onclick="closeModal('mTopico')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="span2">
+          <label class="form-label">Nombre del Tópico</label>
+          <input class="form-input" id="t_nombre" placeholder="Ej: Gestión Ambiental">
+        </div>
+        <div class="span2">
+          <label class="form-label">ID (para URL, sin espacios)</label>
+          <input class="form-input" id="t_id" placeholder="Ej: gestion-ambiental">
+        </div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeModal('mTopico')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveTopico()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL FILA -->
+<div class="overlay" id="mFila">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3 id="mFilaTitle">Nuevo Requisito Legal</h3>
+      <button class="modal-close" onclick="closeModal('mFila')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div>
+          <label class="form-label">Topic / Organización</label>
+          <input class="form-input" id="f_topic" placeholder="Organización de seguridad…">
+        </div>
+        <div>
+          <label class="form-label">Jerarquía</label>
+          <select class="form-select" id="f_jerarquia">
+            <option value="Constitución">Constitución</option>
+            <option value="Tratados y convenios internacionales">Tratados y convenios internacionales</option>
+            <option value="Leyes Orgánicas">Leyes Orgánicas</option>
+            <option value="Leyes Ordinarias">Leyes Ordinarias</option>
+            <option value="Normas regionales y ordenanzas distritales">Normas regionales y ordenanzas distritales</option>
+            <option value="Decretos y reglamentos">Decretos y reglamentos</option>
+            <option value="Ordenanzas">Ordenanzas</option>
+            <option value="Acuerdos y resoluciones">Acuerdos y resoluciones</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Nombre de la Norma</label>
+          <input class="form-input" id="f_norma" placeholder="Código del trabajo…">
+        </div>
+        <div>
+          <label class="form-label">Tema</label>
+          <input class="form-input" id="f_tema" placeholder="Reglamento de higiene…">
+        </div>
+        <div>
+          <label class="form-label">Fecha</label>
+          <input class="form-input" type="date" id="f_fecha">
+        </div>
+        <div>
+          <label class="form-label">Artículo</label>
+          <input class="form-input" id="f_articulo" placeholder="Art 434">
+        </div>
+        <div class="span2">
+          <label class="form-label">Contenido del Artículo</label>
+          <textarea class="form-textarea" id="f_contenido" placeholder="Descripción del contenido…"></textarea>
+        </div>
+        <div class="span2">
+          <label class="form-label">Interpretación del Requisito Legal</label>
+          <textarea class="form-textarea" id="f_interpretacion" placeholder="¿Se cuenta con…?"></textarea>
+        </div>
+        <div class="span2">
+          <label class="form-label">Acciones y controles que evidencian el cumplimiento</label>
+          <textarea class="form-textarea" id="f_controles" placeholder="Acciones y controles que evidencian…"></textarea>
+        </div>
+        <div>
+          <label class="form-label">Responsable</label>
+          <input class="form-input" id="f_responsable" placeholder="Recursos Humanos / SSA">
+        </div>
+        <div>
+          <label class="form-label">¿Cumple con el requisito legal?</label>
+          <select class="form-select" id="f_sancion">
+            <option value="SI">SI</option>
+            <option value="NO">NO</option>
+          </select>
+        </div>
+        <div class="span2">
+          <label class="form-label">Observaciones</label>
+          <textarea class="form-textarea" id="f_observaciones" style="min-height:56px" placeholder="Observaciones…"></textarea>
+        </div>
+        <div class="span2">
+          <label class="form-label">Plan de Mejoramiento</label>
+          <textarea class="form-textarea" id="f_plan" style="min-height:56px" placeholder="Acciones de mejora…"></textarea>
+        </div>
+        <div>
+          <label class="form-label">Próxima Revisión</label>
+          <input class="form-input" type="date" id="f_proxima">
+        </div>
+      </div>
+      <div style="margin-top:10px;padding:10px 12px;background:var(--blue-lt);border-radius:7px;font-size:12px;color:var(--blue);display:flex;align-items:center;gap:8px;">
+        <span style="font-size:15px">ℹ️</span>
+        <span>El <strong>cumplimiento</strong> se calcula automáticamente como el promedio de los meses evaluados desde la tabla.</span>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost" onclick="closeModal('mFila')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveFila()">Guardar Registro</button>
+    </div>
+  </div>
+</div>
+
+<!-- MONTH PICKER POPUP -->
+<div class="month-picker-popup" id="monthPickerPopup">
+  <div class="month-picker-title" id="mpTitle">Cumplimiento</div>
+  <div class="month-picker-options">
+    <div class="month-picker-opt opt-100" onclick="mpSelect('100%')">100%</div>
+    <div class="month-picker-opt opt-75"  onclick="mpSelect('75%')">75%</div>
+    <div class="month-picker-opt opt-0"   onclick="mpSelect('0%')">0%</div>
+    <div class="month-picker-opt opt-na"  onclick="mpSelect('NA')">N/A</div>
+  </div>
+  <button class="month-picker-clear" onclick="mpSelect('')">✕ Limpiar</button>
+</div>
+
+<!-- MOTIVO MODAL -->
+<div class="motivo-overlay" id="motivoOverlay">
+  <div class="motivo-modal">
+    <div class="motivo-hd">
+      <div class="motivo-icon" id="motivoIcon"></div>
+      <div>
+        <h3 id="motivoTitle">Motivo de incumplimiento</h3>
+        <p id="motivoSub">Por favor indica el motivo</p>
+      </div>
+    </div>
+    <div class="motivo-body">
+      <label>Motivo / Observacion</label>
+      <textarea id="motivoTexto" placeholder="Describe el motivo por el cual no se alcanzo el cumplimiento esperado..."></textarea>
+    </div>
+    <div class="motivo-ft">
+      <button class="btn btn-ghost" onclick="motivoCancel()">Cancelar</button>
+      <button class="btn btn-primary" onclick="motivoConfirm()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const MS    = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+
+// ══════════════════════════════════════════════════════════════
+//  EXCEL COLUMN FILTERS
+// ══════════════════════════════════════════════════════════════
+const columnFilters = {};
+let _openDropdown = null;
+
+function initColumnFilters(tableId) {
+  columnFilters[tableId] = {};
+}
+
+function getColValues(tableId, colIdx) {
+  const table = document.getElementById(tableId);
+  if (!table) return [];
+  const vals = new Set();
+  table.querySelectorAll('tbody tr').forEach(tr => {
+    const td = tr.children[colIdx];
+    if (td) vals.add(td.textContent.trim() || '(vacio)');
+  });
+  return [...vals].sort();
+}
+
+function openColFilter(th, tableId, colIdx, ev) {
+  if (ev) ev.stopPropagation();
+  if (_openDropdown && _openDropdown !== th.querySelector('.col-filter-dropdown')) closeAllDropdowns();
+  const dd = th.querySelector('.col-filter-dropdown');
+  if (!dd) return;
+  const alreadyOpen = dd.classList.contains('open');
+  closeAllDropdowns();
+  if (alreadyOpen) return;
+
+  const search = dd.querySelector('.col-filter-search');
+  const list   = dd.querySelector('.col-filter-list');
+  search.value = '';
+
+  const allVals = getColValues(tableId, colIdx);
+  const selected = columnFilters[tableId] ? columnFilters[tableId][colIdx] : null;
+
+  function buildList(filter) {
+    list.innerHTML = '';
+    const allChecked = selected === null || selected === undefined;
+    const allId = 'cf_all_' + tableId + '_' + colIdx;
+    const allItem = document.createElement('div');
+    allItem.className = 'col-filter-item';
+    allItem.innerHTML = '<input type="checkbox"' + (allChecked?' checked':'') + ' id="'+allId+'"><label for="'+allId+'" style="font-weight:600">(Seleccionar todo)</label>';
+    allItem.querySelector('input').addEventListener('change', function() {
+      dd.querySelectorAll('[data-val]').forEach(i => i.checked = this.checked);
+      if (this.checked) { if(!columnFilters[tableId]) columnFilters[tableId]={}; columnFilters[tableId][colIdx] = null; }
+    });
+    list.appendChild(allItem);
+
+    allVals.filter(v => !filter || v.toLowerCase().includes(filter.toLowerCase())).forEach(v => {
+      const chk = selected === null || selected === undefined || selected.has(v);
+      const eid = ('cf_'+tableId+'_'+colIdx+'_'+v).replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_]/g,'_');
+      const item = document.createElement('div');
+      item.className = 'col-filter-item';
+      item.innerHTML = '<input type="checkbox"' + (chk?' checked':'') + ' id="'+eid+'" data-val="'+v.replace(/"/g,'&quot;')+'"><label for="'+eid+'">'+v+'</label>';
+      item.querySelector('input').addEventListener('change', function() {
+        if (!columnFilters[tableId]) columnFilters[tableId] = {};
+        const allInputs = [...dd.querySelectorAll('[data-val]')];
+        const checked = allInputs.filter(i => i.checked).map(i => i.dataset.val);
+        if (checked.length === allInputs.length) {
+          columnFilters[tableId][colIdx] = null;
+          const ai = dd.querySelector('#'+allId); if(ai) ai.checked = true;
+        } else {
+          columnFilters[tableId][colIdx] = new Set(checked);
+          const ai = dd.querySelector('#'+allId); if(ai) ai.checked = false;
+        }
+      });
+      list.appendChild(item);
+    });
+  }
+
+  buildList('');
+  search.oninput = () => buildList(search.value);
+
+  // position
+  const rect = th.getBoundingClientRect();
+  if (rect.left + 230 > window.innerWidth) { dd.style.left='auto'; dd.style.right='0'; }
+  else { dd.style.left='0'; dd.style.right='auto'; }
+
+  dd.classList.add('open');
+  _openDropdown = dd;
+}
+
+function closeAllDropdowns() {
+  document.querySelectorAll('.col-filter-dropdown.open').forEach(d => d.classList.remove('open'));
+  _openDropdown = null;
+}
+
+function applyColFilter(tableId, colIdx, ev) {
+  if (ev) ev.stopPropagation();
+  closeAllDropdowns();
+  applyAllFilters(tableId);
+  const th = document.querySelector('[data-filter-table="'+tableId+'"][data-filter-col="'+colIdx+'"]');
+  if (th) {
+    const f = columnFilters[tableId] && columnFilters[tableId][colIdx];
+    th.classList.toggle('active-filter', f !== null && f !== undefined);
+  }
+}
+
+function clearColFilter(tableId, colIdx, ev) {
+  if (ev) ev.stopPropagation();
+  if (columnFilters[tableId]) delete columnFilters[tableId][colIdx];
+  closeAllDropdowns();
+  applyAllFilters(tableId);
+  const th = document.querySelector('[data-filter-table="'+tableId+'"][data-filter-col="'+colIdx+'"]');
+  if (th) th.classList.remove('active-filter');
+}
+
+function applyAllFilters(tableId) {
+  const table = document.getElementById(tableId);
+  if (!table) return;
+  const filters = columnFilters[tableId] || {};
+  table.querySelectorAll('tbody tr:not(.topic-group-row)').forEach(tr => {
+    let visible = true;
+    Object.entries(filters).forEach(([ci, sel]) => {
+      if (!sel) return;
+      const td = tr.children[parseInt(ci)];
+      const v  = td ? td.textContent.trim() || '(vacio)' : '';
+      if (!sel.has(v)) visible = false;
+    });
+    tr.style.display = visible ? '' : 'none';
+  });
+  // hide empty group rows
+  table.querySelectorAll('tbody tr.topic-group-row').forEach(groupRow => {
+    let next = groupRow.nextElementSibling;
+    let hasVisible = false;
+    while (next && !next.classList.contains('topic-group-row')) {
+      if (next.style.display !== 'none') { hasVisible = true; break; }
+      next = next.nextElementSibling;
+    }
+    groupRow.style.display = hasVisible ? '' : 'none';
+  });
+}
+
+document.addEventListener('click', () => closeAllDropdowns());
+
+// Helper: make a filterable TH html string
+function filterTh(label, tableId, colIdx, extraStyle) {
+  const s = extraStyle || '';
+  return `<th class="th-filter" style="${s}" data-filter-table="${tableId}" data-filter-col="${colIdx}" onclick="openColFilter(this,'${tableId}',${colIdx},event)">
+    <div class="th-filter-inner">${label}<span class="th-filter-arrow">&#9660;</span></div>
+    <div class="col-filter-dropdown" onclick="event.stopPropagation()">
+      <input class="col-filter-search" placeholder="Buscar...">
+      <div class="col-filter-list"></div>
+      <div class="col-filter-footer">
+        <button onclick="clearColFilter('${tableId}',${colIdx},event)">Limpiar</button>
+        <button class="apply" onclick="applyColFilter('${tableId}',${colIdx},event)">Aplicar</button>
+      </div>
+    </div>
+  </th>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  MONTHLY COMPLIANCE PICKER
+// ══════════════════════════════════════════════════════════════
+let _mpState  = { tid: null, rowIdx: null, mesIdx: null, btn: null };
+let _motivoState = { tid: null, rowIdx: null, mesIdx: null, value: null };
+
+function openMonthPicker(btn, tid, rowIdx, mesIdx, ev) {
+  if (ev) ev.stopPropagation();
+  const popup = document.getElementById('monthPickerPopup');
+  // toggle
+  if (popup.classList.contains('open') && _mpState.tid === tid && _mpState.rowIdx === rowIdx && _mpState.mesIdx === mesIdx) {
+    popup.classList.remove('open'); return;
+  }
+  // Verificar que el registro existe
+  if (!registros[tid] || !registros[tid][rowIdx]) {
+    toast('Error: registro no encontrado', 'error');
+    return;
+  }
+  _mpState = { tid, rowIdx, mesIdx, btn };
+  document.getElementById('mpTitle').textContent = MESES[mesIdx] + ' — Cumplimiento';
+
+  const cur = ((registros[tid][rowIdx].meses||[])[mesIdx] || '').toUpperCase();
+  popup.querySelectorAll('.month-picker-opt').forEach(opt => {
+    const ov = opt.textContent.trim();
+    opt.classList.toggle('selected', ov === cur || (ov === 'N/A' && cur === 'NA'));
+  });
+
+  const rect = btn.getBoundingClientRect();
+  // Usar fixed positioning con coordenadas del viewport directamente
+  let top  = rect.bottom + 6;
+  let left = rect.left;
+  // Si se sale por la derecha
+  if (left + 210 > window.innerWidth) left = window.innerWidth - 218;
+  // Si se sale por abajo, mostrar arriba del botón
+  if (top + 200 > window.innerHeight) top = rect.top - 200;
+  if (top < 0) top = 8;
+  popup.style.top  = top + 'px';
+  popup.style.left = left + 'px';
+  popup.style.zIndex = '99999';
+  popup.classList.add('open');
+}
+
+function mpSelect(val) {
+  document.getElementById('monthPickerPopup').classList.remove('open');
+  const { tid, rowIdx, mesIdx, btn } = _mpState;
+  if (tid === null) return;
+  if ((val === '0%' || val === '75%') && val !== '') {
+    _motivoState = { tid, rowIdx, mesIdx, value: val };
+    openMotivoModal(val, mesIdx);
+  } else {
+    setMesValue(tid, rowIdx, mesIdx, val, '');
+  }
+}
+
+function openMotivoModal(val, mesIdx) {
+  const overlay = document.getElementById('motivoOverlay');
+  const icon    = document.getElementById('motivoIcon');
+  document.getElementById('motivoTitle').textContent = val === '0%' ? 'Incumplimiento — 0%' : 'Cumplimiento parcial — 75%';
+  icon.textContent = val === '0%' ? '⚠️' : '📋';
+  icon.className   = val === '0%' ? 'motivo-icon pct-0' : 'motivo-icon pct-75';
+  document.getElementById('motivoSub').textContent = MESES[mesIdx] + ': indicar el motivo';
+  const row = registros[_motivoState.tid][_motivoState.rowIdx];
+  document.getElementById('motivoTexto').value = row['motivo_mes_'+mesIdx] || '';
+  overlay.classList.add('open');
+}
+
+function motivoCancel() {
+  document.getElementById('motivoOverlay').classList.remove('open');
+  _motivoState = {};
+}
+
+function motivoConfirm() {
+  const motivo = document.getElementById('motivoTexto').value.trim();
+  document.getElementById('motivoOverlay').classList.remove('open');
+  const { tid, rowIdx, mesIdx, value } = _motivoState;
+  setMesValue(tid, rowIdx, mesIdx, value, motivo);
+  _motivoState = {};
+}
+
+function setMesValue(tid, rowIdx, mesIdx, val, motivo) {
+  if (!registros[tid][rowIdx].meses) registros[tid][rowIdx].meses = Array(12).fill('');
+  registros[tid][rowIdx].meses[mesIdx] = val;
+  if (motivo !== undefined) registros[tid][rowIdx]['motivo_mes_'+mesIdx] = motivo;
+  // update month button in DOM
+  const btn = document.querySelector('[data-mes-btn="'+tid+'-'+rowIdx+'-'+mesIdx+'"]');
+  if (btn) updateMesBtn(btn, val, motivo);
+  // update cumplimiento chip for this row
+  const row = document.querySelector('[data-orig-idx="'+rowIdx+'"]');
+  if (row) {
+    const cumTd = row.children[13];
+    if (cumTd) cumTd.innerHTML = pctChip(cumFilaStr(registros[tid][rowIdx]));
+  }
+  // refresh cumplimiento total footer
+  const tbl = document.getElementById('tbl-'+tid);
+  if (tbl) {
+    const oldFoot = tbl.querySelector('tfoot');
+    if (oldFoot) oldFoot.remove();
+    tbl.insertAdjacentHTML('beforeend', buildCumTotalFoot(tid));
+  }
+  renderResumen();
+  autoSync();
+  toast('Cumplimiento ' + (val || 'limpiado') + ' guardado');
+}
+
+function updateMesBtn(btn, val, motivo) {
+  btn.className = 'month-sel-btn';
+  let label = '—';
+  if (val === '100%') { btn.classList.add('has-value','val-100'); label = '100%'; }
+  else if (val === '75%') { btn.classList.add('has-value','val-75'); label = '75%'; }
+  else if (val === '0%')  { btn.classList.add('has-value','val-0');  label = '0%'; }
+  else if (val === 'NA')  { btn.classList.add('has-value','val-na'); label = 'N/A'; }
+  btn.textContent = label;
+  btn.title = motivo ? '💬 ' + motivo : '';
+}
+
+function monthCellHtml(tid, rowIdx, mesIdx, val, motivo) {
+  let cls = 'month-sel-btn';
+  let label = '—';
+  if (val === '100%') { cls += ' has-value val-100'; label = '100%'; }
+  else if (val === '75%') { cls += ' has-value val-75'; label = '75%'; }
+  else if (val === '0%')  { cls += ' has-value val-0';  label = '0%'; }
+  else if (val === 'NA')  { cls += ' has-value val-na'; label = 'N/A'; }
+  const tip = motivo ? 'title="&#128172; '+motivo.replace(/"/g,'&quot;')+'"' : '';
+  return '<div class="month-cell-wrap"><button class="'+cls+'" data-mes-btn="'+tid+'-'+rowIdx+'-'+mesIdx+'" '+tip+' onclick="event.stopPropagation();openMonthPicker(this,\''+tid+'\','+rowIdx+','+mesIdx+',event)">'+label+'</button></div>';
+}
+
+document.addEventListener('click', () => {
+  document.getElementById('monthPickerPopup').classList.remove('open');
+});
+
+let topicos = [
+  { id:'gestion-administrativa',     nombre:'Gestión Administrativa' },
+  { id:'gestion-tecnica',            nombre:'Gestión Técnica' },
+  { id:'talento-humano',             nombre:'Gestión del Talento Humano' },
+  { id:'salud-trabajo',              nombre:'Gestión en Salud de Trabajo' },
+  { id:'procedimientos-operativos',  nombre:'Procedimientos Operativos Básicos' },
+  { id:'servicios-permanentes',      nombre:'Servicios Permanentes' },
+];
+
+let registros = {};
+
+// ── state ──
+let _filaTopico = null, _filaIdx = null;
+
+// ── helpers ──
+function pctVal(v) {
+  if (!v || v==='' || v==='NA' || v==='N/A') return null;
+  return parseFloat(v);
+}
+// Auto-calculate cumplimiento of a single row from its evaluated months
+function cumFilaAuto(f) {
+  const meses = f.meses || [];
+  const vals = meses.map(m => pctVal(m)).filter(v => v !== null);
+  if (!vals.length) return null;
+  return (vals.reduce((a,b) => a+b, 0) / vals.length);
+}
+function cumFilaStr(f) {
+  const v = cumFilaAuto(f);
+  return v === null ? null : v.toFixed(1) + '%';
+}
+function pctChip(v) {
+  if (!v || v==='') return `<span class="pct-e">—</span>`;
+  const n = pctVal(v);
+  if (n===null) return `<span class="pct-e">—</span>`;
+  const cls = n>=90?'pct-g':n>=70?'pct-y':'pct-r';
+  return `<span class="pct ${cls}">${v}</span>`;
+}
+function avgTopico(id) {
+  const vals = (registros[id]||[]).map(f => cumFilaAuto(f)).filter(v => v !== null);
+  if (!vals.length) return null;
+  return (vals.reduce((a,b) => a+b) / vals.length).toFixed(1) + '%';
+}
+function avgMes(id, mi) {
+  const vals = (registros[id]||[]).map(f=>pctVal(f.meses[mi])).filter(v=>v!==null);
+  if (!vals.length) return '';
+  return (vals.reduce((a,b)=>a+b)/vals.length).toFixed(1)+'%';
+}
+function globalMes(mi) {
+  let s=0,c=0;
+  topicos.forEach(t => (registros[t.id]||[]).forEach(f=>{ const v=pctVal(f.meses[mi]); if(v!==null){s+=v;c++;} }));
+  return c?(s/c).toFixed(1)+'%':'';
+}
+function globalTotal() {
+  let s=0,c=0;
+  topicos.forEach(t=>{ const v=pctVal(avgTopico(t.id)); if(v!==null){s+=v;c++;} });
+  return c?(s/c).toFixed(1)+'%':'—';
+}
+function toast(msg, type='success') {
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.className=`toast ${type}`; el.style.display='block';
+  setTimeout(()=>{el.style.display='none';},2400);
+}
+function updateTabCount(id) {
+  const el=document.getElementById('tc-'+id);
+  if (el) el.textContent=(registros[id]||[]).length;
+}
+
+// ── navigation ──
+function goto(id, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(id!=='resumen') renderDetail(id);
+}
+function goResumen() {
+  goto('resumen', document.querySelector('.nav-tab'));
+}
+
+// ── render resumen ──
+// ── render resumen ──
+function renderResumen() {
+  initColumnFilters('tblResumen');
+  // stats
+  const sg = document.getElementById('statsGrid');
+  sg.innerHTML='';
+  topicos.forEach((t,i)=>{
+    const pct=avgTopico(t.id);
+    const n=pctVal(pct);
+    const cls=n===null?'':n>=90?'green':n>=70?'yellow':'red';
+    sg.innerHTML+=`<div class="stat-card ${cls}" onclick="irDetail('${t.id}')">
+      <div class="stat-label">${i+1}. ${t.nombre}</div>
+      <div class="stat-num">${pct||'—'}</div>
+      <div class="stat-sub">${(registros[t.id]||[]).length} registros · Ver detalle →</div>
+    </div>`;
+  });
+  document.getElementById('topicoCount').textContent = topicos.length+' tópicos';
+
+  // table header with filter on Tópico column
+  const tblResumen = document.getElementById('tblResumen');
+  tblResumen.querySelector('thead').innerHTML = `<tr>
+    <th style="width:36px" class="center">#</th>
+    ${filterTh('Tópico Legal','tblResumen',1,'')}
+    <th class="center month-h" style="min-width:80px">Total</th>
+    ${MS.map(m=>`<th class="month-h">${m}</th>`).join('')}
+  </tr>`;
+
+  // table body
+  const body=document.getElementById('bodyResumen');
+  body.innerHTML='';
+  topicos.forEach((t,i)=>{
+    const total=avgTopico(t.id);
+    const mes=MS.map((_,mi)=>avgMes(t.id,mi));
+    body.innerHTML+=`<tr data-q="${t.nombre.toLowerCase()}">
+      <td class="td-num">${i+1}</td>
+      <td><span class="td-link" onclick="irDetail('${t.id}')">${t.nombre}</span></td>
+      <td style="text-align:center">${pctChip(total)}</td>
+      ${mes.map(v=>`<td style="text-align:center">${pctChip(v)}</td>`).join('')}
+    </tr>`;
+  });
+
+  // footer
+  const foot=document.getElementById('footResumen');
+  const gTotal=globalTotal();
+  const gMes=MS.map((_,i)=>globalMes(i));
+  foot.innerHTML=`<tr class="global-row">
+    <td></td>
+    <td style="font-size:11px;letter-spacing:.5px;text-transform:uppercase">Porcentaje de Cumplimiento Global</td>
+    <td style="text-align:center;font-size:13px">${gTotal}</td>
+    ${gMes.map(v=>`<td style="text-align:center;font-size:12px">${v||'—'}</td>`).join('')}
+  </tr>`;
+
+  topicos.forEach(t=>updateTabCount(t.id));
+}
+function filterResumen(q) {
+  document.querySelectorAll('#bodyResumen tr').forEach(tr=>{
+    tr.style.display=tr.dataset.q.includes(q.toLowerCase())?'':'none';
+  });
+}
+
+function irDetail(id) {
+  const tab=document.querySelector(`.nav-tab[onclick*="'${id}'"]`);
+  goto(id,tab);
+}
+
+// ── Cumplimiento Total footer row ──
+function cumTotalChip(val) {
+  if (val === null) return `<span class="cum-total-chip e">—</span>`;
+  const cls = val >= 90 ? 'g' : val >= 70 ? 'y' : 'r';
+  return `<span class="cum-total-chip ${cls}">${val.toFixed(1)}%</span>`;
+}
+
+function buildCumTotalFoot(id) {
+  const filas = registros[id] || [];
+  if (!filas.length) return '';
+
+  // Cumplimiento total = average of per-row cumplimiento (only rows with evaluated months)
+  const cumVals = filas.map(f => cumFilaAuto(f)).filter(v => v !== null);
+  const cumTotal = cumVals.length ? cumVals.reduce((a,b)=>a+b,0)/cumVals.length : null;
+
+  // Per-month averages (average of that column, ignoring empty and NA)
+  const mesCums = MS.map((_, mi) => {
+    const vals = filas.map(f => pctVal((f.meses||[])[mi])).filter(v => v !== null);
+    return vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null;
+  });
+
+  // 13 empty cols before cumplimiento (topic, jerarquia, norma, tema, fecha, articulo, contenido, interpretacion, controles, responsable, sancion, observaciones, plan)
+  const emptyCols = Array(13).fill('<td></td>').join('');
+
+  return `<tfoot><tr class="cum-total-row">
+    <td colspan="13"><span class="cum-total-label">📊 Cumplimiento Total</span></td>
+    <td style="text-align:center">${cumTotalChip(cumTotal)}</td>
+    ${mesCums.map(v => `<td style="text-align:center">${cumTotalChip(v)}</td>`).join('')}
+    <td></td>
+  </tr></tfoot>`;
+}
+// Jerarquía legal order
+const JERARQUIA_ORDER = [
+  'Constitución',
+  'Tratados y convenios internacionales',
+  'Leyes Orgánicas',
+  'Leyes Ordinarias',
+  'Normas regionales y ordenanzas distritales',
+  'Decretos y reglamentos',
+  'Ordenanzas',
+  'Acuerdos y resoluciones',
+];
+const JERARQUIA_CLASS = ['hier-1','hier-2','hier-3','hier-4','hier-5','hier-6','hier-7','hier-8'];
+const JERARQUIA_NUM   = ['I','II','III','IV','V','VI','VII','VIII'];
+
+function hierClass(j) {
+  const idx = JERARQUIA_ORDER.findIndex(x => x.toLowerCase() === (j||'').toLowerCase());
+  return idx >= 0 ? JERARQUIA_CLASS[idx] : 'hier-x';
+}
+function hierNum(j) {
+  const idx = JERARQUIA_ORDER.findIndex(x => x.toLowerCase() === (j||'').toLowerCase());
+  return idx >= 0 ? JERARQUIA_NUM[idx] : '';
+}
+function hierRank(j) {
+  const idx = JERARQUIA_ORDER.findIndex(x => x.toLowerCase() === (j||'').toLowerCase());
+  return idx >= 0 ? idx : 99;
+}
+
+function sortedGroupedFilas(id) {
+  const filas = (registros[id] || []).map((f, i) => ({ ...f, _origIdx: i }));
+  // Group by topic (A-Z)
+  const groups = {};
+  filas.forEach(f => {
+    const key = (f.topic || '(Sin Topic)').trim();
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(f);
+  });
+  const sortedKeys = Object.keys(groups).sort((a, b) => a.localeCompare(b, 'es'));
+  // Within each group sort by jerarquía order
+  sortedKeys.forEach(k => {
+    groups[k].sort((a, b) => hierRank(a.jerarquia) - hierRank(b.jerarquia));
+  });
+  return { groups, sortedKeys };
+}
+
+// ── Column resizer ──
+function initResizable(tblId) {
+  const tbl = document.getElementById(tblId);
+  if (!tbl) return;
+
+  // Cambiar a fixed DESPUÉS de leer los anchos naturales
+  const ths = [...tbl.querySelectorAll('thead tr th')];
+  // Primero leer ancho natural de cada columna
+  const widths = ths.map(th => th.getBoundingClientRect().width);
+  // Fijar ancho explícito en cada th
+  ths.forEach((th, i) => {
+    th.style.width = widths[i] + 'px';
+    th.style.minWidth = '40px';
+    th.style.overflow = 'hidden';
+    th.style.textOverflow = 'ellipsis';
+
+    if (th.querySelector('.col-resizer')) return;
+    const resizer = document.createElement('div');
+    resizer.className = 'col-resizer';
+    th.appendChild(resizer);
+
+    let startX, startW;
+    resizer.addEventListener('mousedown', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      startX = e.clientX;
+      startW = th.getBoundingClientRect().width;
+      resizer.classList.add('dragging');
+      document.body.style.cursor = 'col-resize';
+      document.body.style.userSelect = 'none';
+      tbl.style.tableLayout = 'fixed';
+      tbl.style.width = tbl.getBoundingClientRect().width + 'px';
+
+      const onMove = e => {
+        const newW = Math.max(40, startW + (e.clientX - startX));
+        th.style.width = newW + 'px';
+        th.style.minWidth = newW + 'px';
+      };
+      const onUp = () => {
+        resizer.classList.remove('dragging');
+        document.body.style.cursor = '';
+        document.body.style.userSelect = '';
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+      };
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  });
+}
+
+// ── Visibilidad de columnas ──
+const _colVis = {};
+
+function applyColVis(id) {
+  const tbl = document.getElementById('tbl-'+id);
+  if (!tbl) return;
+  const vis = _colVis[id] || Array(27).fill(true);
+  // th headers (last th is acciones, siempre visible)
+  const ths = tbl.querySelectorAll('thead tr th');
+  ths.forEach((th, ci) => {
+    if (ci >= vis.length) return;
+    th.style.display = vis[ci] ? '' : 'none';
+  });
+  // td cells in every row
+  tbl.querySelectorAll('tbody tr').forEach(tr => {
+    const tds = tr.querySelectorAll('td');
+    // group rows tienen un solo td con colspan — no tocar
+    if (tr.classList.contains('topic-group-row')) return;
+    tds.forEach((td, ci) => {
+      if (ci >= vis.length) return;
+      td.style.display = vis[ci] ? '' : 'none';
+    });
+  });
+  // tfoot
+  const ftds = tbl.querySelectorAll('tfoot tr td');
+  // tfoot tiene un td colspan="13" + resto — no es 1:1, no tocar
+}
+
+function toggleCol(id, ci, visible) {
+  if (!_colVis[id]) _colVis[id] = Array(27).fill(true);
+  _colVis[id][ci] = visible;
+  applyColVis(id);
+}
+
+function setAllCols(id, visible) {
+  if (!_colVis[id]) _colVis[id] = Array(27).fill(true);
+  _colVis[id] = _colVis[id].map(() => visible);
+  // siempre dejar acciones visibles (última col, índice 26)
+  _colVis[id][26] = true;
+  applyColVis(id);
+  // actualizar checkboxes
+  const panel = document.getElementById('colPanel-'+id);
+  if (panel) panel.querySelectorAll('input[type=checkbox]').forEach((cb,i) => {
+    cb.checked = i === 26 ? true : visible;
+  });
+}
+
+function toggleColPanel(id) {
+  const panel = document.getElementById('colPanel-'+id);
+  if (!panel) return;
+  const open = panel.style.display === 'block';
+  // cerrar todos los paneles abiertos
+  document.querySelectorAll('[id^="colPanel-"]').forEach(p => p.style.display='none');
+  panel.style.display = open ? 'none' : 'block';
+}
+
+// cerrar panel al click fuera
+document.addEventListener('click', e => {
+  if (!e.target.closest('[id^="colPanel-"]') && !e.target.closest('[id^="btnColVis-"]')) {
+    document.querySelectorAll('[id^="colPanel-"]').forEach(p => p.style.display='none');
+  }
+});
+
+function renderDetail(id) {
+  const t=topicos.find(x=>x.id===id);
+  const filas=registros[id]||[];
+  const el=document.getElementById('c-'+id);
+  const pct=avgTopico(id);
+  const tblId='tbl-'+id;
+  initColumnFilters(tblId);
+
+  // columnas visibles: por defecto todas visibles
+  if (!_colVis[id]) _colVis[id] = Array(27).fill(true);
+
+  const COL_NAMES = ['Topic','Jerarquía','Nombre de la Norma','Tema','Fecha','Artículo','Contenido del Artículo',
+    'Interpretación del Req. Legal','Acciones y Controles','Responsable','¿Cumple?','Observaciones','Plan de Mejora',
+    'Cumplim.',...MS];
+
+  el.innerHTML=`
+    <div class="breadcrumb">
+      <a onclick="goResumen()">Seguimiento Global</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>${t.nombre}</span>
+    </div>
+    <div class="detail-hd">
+      <div>
+        <h2>${t.nombre}</h2>
+        <p>${filas.length} registros &nbsp;·&nbsp; Cumplimiento promedio: <strong>${pct||'—'}</strong></p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-ghost btn-sm" onclick="descargarPlantilla('${id}')" title="Descarga plantilla Excel">📥 Plantilla</button>
+        <label class="btn btn-ghost btn-sm" style="cursor:pointer;margin:0">
+          📤 Importar
+          <input type="file" accept=".xlsx" style="display:none" onchange="importarPlantilla(event,'${id}')">
+        </label>
+        <button class="btn btn-ghost btn-sm" onclick="exportarExcelDetalle('${id}')">↓ Excel</button>
+        <div style="position:relative;display:inline-block">
+          <button class="btn btn-ghost btn-sm" onclick="toggleColPanel('${id}')" id="btnColVis-${id}">☰ Columnas</button>
+          <div id="colPanel-${id}" style="display:none;position:absolute;right:0;top:32px;background:var(--surface);border:1px solid var(--border2);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.14);z-index:400;padding:10px 12px;min-width:200px;max-height:400px;overflow-y:auto">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)">
+              <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text2)">Columnas visibles</span>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:11px" onclick="setAllCols('${id}',true)">Todas</button>
+                <button class="btn btn-ghost btn-sm" style="padding:2px 7px;font-size:11px" onclick="setAllCols('${id}',false)">Ninguna</button>
+              </div>
+            </div>
+            ${COL_NAMES.map((n,ci)=>`
+              <label style="display:flex;align-items:center;gap:8px;padding:4px 2px;font-size:12px;cursor:pointer;border-radius:4px" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+                <input type="checkbox" ${_colVis[id][ci]?'checked':''} onchange="toggleCol('${id}',${ci},this.checked)" style="accent-color:var(--blue);cursor:pointer">
+                ${n}
+              </label>`).join('')}
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openFilaModal('${id}')">+ Agregar registro</button>
+      </div>
+    </div>
+    <div class="section-hd">
+      <span class="record-count">${filas.length} registros</span>
+      <div class="search-wrap">
+        <span class="search-ic">⌕</span>
+        <input type="text" placeholder="Buscar…" oninput="filterDetail('${id}',this.value)">
+      </div>
+    </div>
+    <div class="card">
+      <div class="tbl-scroll">
+        <table id="${tblId}">
+          <thead><tr>
+            ${filterTh('Topic',tblId,0,'')}
+            ${filterTh('Jerarquía',tblId,1,'')}
+            ${filterTh('Nombre de la Norma',tblId,2,'')}
+            ${filterTh('Tema',tblId,3,'')}
+            ${filterTh('Fecha',tblId,4,'')}
+            ${filterTh('Artículo',tblId,5,'')}
+            ${filterTh('Contenido del Artículo',tblId,6,'')}
+            ${filterTh('Interpretación del Req. Legal',tblId,7,'')}
+            ${filterTh('Acciones y Controles',tblId,8,'')}
+            ${filterTh('Responsable',tblId,9,'')}
+            ${filterTh('¿Cumple?',tblId,10,'')}
+            ${filterTh('Observaciones',tblId,11,'')}
+            ${filterTh('Plan de Mejora',tblId,12,'')}
+            ${filterTh('Cumplim.',tblId,13,'')}
+            ${MS.map((m,mi)=>filterTh(m,tblId,14+mi,'text-align:center')).join('')}
+            <th></th>
+          </tr></thead>
+          <tbody id="tbody-${id}">
+            ${buildGroupedRows(id)}
+          </tbody>
+          ${buildCumTotalFoot(id)}
+        </table>
+      </div>
+      <div class="add-row-foot">
+        <button class="add-row-btn" onclick="openFilaModal('${id}')">＋ Nueva fila</button>
+      </div>
+    </div>`;
+
+  // aplicar visibilidad guardada
+  applyColVis(id);
+  // activar resize de columnas (pequeño delay para que el DOM esté pintado)
+  setTimeout(() => initResizable(tblId), 50);
+}
+
+function buildGroupedRows(id) {
+  if (!(registros[id] || []).length) return '';
+  const { groups, sortedKeys } = sortedGroupedFilas(id);
+  const totalCols = 14 + 12 + 1; // fixed cols + 12 months + actions
+  let html = '';
+  sortedKeys.forEach(topicName => {
+    const rows = groups[topicName];
+    // Topic separator row
+    html += `<tr class="topic-group-row">
+      <td colspan="${totalCols}">
+        <div class="topic-group-label">
+          📁 ${topicName}
+          <span class="topic-group-count">${rows.length} ${rows.length===1?'requisito':'requisitos'}</span>
+        </div>
+      </td>
+    </tr>`;
+    rows.forEach(f => {
+      // Usar siempre el índice real en registros[id]
+      const realIdx = registros[id].indexOf(f);
+      html += rowHtml(id, f, realIdx !== -1 ? realIdx : f._origIdx);
+    });
+  });
+  return html;
+}
+
+function rowHtml(tid, f, i) {
+  const meses = f.meses || Array(12).fill('');
+  const hClass = hierClass(f.jerarquia);
+  const hNum   = hierNum(f.jerarquia);
+  const safeQ  = Object.values(f).filter(v=>typeof v==='string').join(' ').toLowerCase().replace(/`/g,'');
+  return `<tr data-q="${safeQ}" data-orig-idx="${i}">
+    <td class="trunc" onclick="this.classList.toggle('open')" title="${(f.topic||'').replace(/"/g,'&quot;')}">${f.topic||'—'}</td>
+    <td class="trunc" onclick="this.classList.toggle('open')">
+      <span class="hier-badge ${hClass}">${hNum?`<span style="font-size:9px;opacity:.7">${hNum}</span> `:''}${f.jerarquia||''}</span>
+    </td>
+    <td class="trunc" onclick="this.classList.toggle('open')">${f.norma||'—'}</td>
+    <td class="trunc" onclick="this.classList.toggle('open')">${f.tema||'—'}</td>
+    <td class="trunc" style="font-size:12px;color:var(--text2)">${f.fecha||''}</td>
+    <td class="trunc" style="font-family:'DM Mono',monospace;font-size:12px">${f.articulo||''}</td>
+    <td class="trunc" onclick="this.classList.toggle('open')" title="${(f.contenido||'').replace(/"/g,'&quot;')}">${f.contenido||'—'}</td>
+    <td class="trunc" onclick="this.classList.toggle('open')" title="${(f.interpretacion||'').replace(/"/g,'&quot;')}">${f.interpretacion||'—'}</td>
+    <td class="trunc" onclick="this.classList.toggle('open')" title="${(f.controles||'').replace(/"/g,'&quot;')}">${f.controles||'—'}</td>
+    <td class="trunc">${f.responsable||''}</td>
+    <td style="text-align:center">${(f.sancion==='SI')?'<span class="badge-si">SÍ</span>':'<span class="badge-no">NO</span>'}</td>
+    <td class="trunc" onclick="this.classList.toggle('open')">${f.observaciones||'—'}</td>
+    <td class="trunc" onclick="this.classList.toggle('open')">${f.plan||'—'}</td>
+    <td style="text-align:center">${pctChip(cumFilaStr(f))}</td>
+    ${meses.map((m,mi)=>`<td style="padding:4px 6px;text-align:center">${monthCellHtml(tid,i,mi,m,f['motivo_mes_'+mi]||'')}</td>`).join('')}
+    <td style="text-align:center">
+      <button class="btn-icon" onclick="editFila('${tid}',${i})" title="Editar">✏</button>
+      <button class="btn-icon btn-icon-red" onclick="delFila('${tid}',${i})" style="margin-left:3px" title="Eliminar">✕</button>
+    </td>
+  </tr>`;
+}
+function filterDetail(id, q) {
+  const tbody = document.getElementById('tbody-'+id);
+  if (!tbody) return;
+  const term = q.toLowerCase();
+  // Show/hide data rows
+  tbody.querySelectorAll('tr:not(.topic-group-row)').forEach(tr => {
+    tr.style.display = tr.dataset.q && tr.dataset.q.includes(term) ? '' : 'none';
+  });
+  // Show/hide group header rows based on whether they have visible siblings
+  tbody.querySelectorAll('tr.topic-group-row').forEach(groupRow => {
+    let next = groupRow.nextElementSibling;
+    let hasVisible = false;
+    while (next && !next.classList.contains('topic-group-row')) {
+      if (next.style.display !== 'none') { hasVisible = true; break; }
+      next = next.nextElementSibling;
+    }
+    groupRow.style.display = hasVisible ? '' : 'none';
+  });
+}
+
+// ── modal topico ──
+function abrirModalTopico() {
+  document.getElementById('t_nombre').value='';
+  document.getElementById('t_id').value='';
+  document.getElementById('mTopico').classList.add('open');
+}
+function saveTopico() {
+  const nombre=document.getElementById('t_nombre').value.trim();
+  const id=document.getElementById('t_id').value.trim().toLowerCase().replace(/\s+/g,'-');
+  if(!nombre||!id){alert('Completa nombre e ID');return;}
+  topicos.push({id,nombre});
+  registros[id]=[];
+  // add page
+  const main=document.querySelector('.main');
+  const div=document.createElement('div');
+  div.className='page'; div.id='page-'+id;
+  div.innerHTML=`<div id="c-${id}"></div>`;
+  main.appendChild(div);
+  // add tab
+  const nav=document.getElementById('navBar');
+  const btn=document.createElement('button');
+  btn.className='nav-tab';
+  btn.innerHTML=`${nombre} <span class="tab-count" id="tc-${id}">0</span>`;
+  btn.onclick=function(){goto(id,this);};
+  nav.appendChild(btn);
+  closeModal('mTopico');
+  renderResumen();
+  toast(`Tópico "${nombre}" creado`);
+  autoSync();
+}
+
+// ── modal fila ──
+function buildMonthInputs(vals) {
+  const c=document.getElementById('monthsGrid'); c.innerHTML='';
+  MS.forEach((m,i)=>{
+    c.innerHTML+=`<div class="month-inp-wrap">
+      <label>${m}</label>
+      <input class="form-input" id="mes_${i}" value="${vals&&vals[i]?vals[i]:''}" placeholder="%">
+    </div>`;
+  });
+}
+function openFilaModal(tid) {
+  _filaTopico=tid; _filaIdx=null;
+  const t=topicos.find(x=>x.id===tid);
+  document.getElementById('mFilaTitle').textContent=`Nuevo Requisito — ${t.nombre}`;
+  ['topic','norma','tema','articulo','contenido','interpretacion','controles','responsable','observaciones','plan'].forEach(k=>{
+    const el=document.getElementById('f_'+k); if(el)el.value='';
+  });
+  document.getElementById('f_fecha').value='';
+  document.getElementById('f_proxima').value='';
+  document.getElementById('f_jerarquia').value='Leyes Ordinarias';
+  document.getElementById('f_sancion').value='SI';
+  document.getElementById('mFila').classList.add('open');
+}
+function editFila(tid,idx) {
+  _filaTopico=tid; _filaIdx=idx;
+  const f=registros[tid][idx];
+  const t=topicos.find(x=>x.id===tid);
+  document.getElementById('mFilaTitle').textContent=`Editar Requisito — ${t.nombre}`;
+  ['topic','jerarquia','norma','tema','articulo','contenido','interpretacion','controles','responsable','sancion','observaciones','plan'].forEach(k=>{
+    const el=document.getElementById('f_'+k); if(el)el.value=f[k]||'';
+  });
+  document.getElementById('f_fecha').value=f.fecha||'';
+  document.getElementById('f_proxima').value=f.proxima||'';
+  document.getElementById('mFila').classList.add('open');
+}
+function saveFila() {
+  const fila={
+    topic:document.getElementById('f_topic').value,
+    jerarquia:document.getElementById('f_jerarquia').value,
+    norma:document.getElementById('f_norma').value,
+    tema:document.getElementById('f_tema').value,
+    fecha:document.getElementById('f_fecha').value,
+    articulo:document.getElementById('f_articulo').value,
+    contenido:document.getElementById('f_contenido').value,
+    interpretacion:document.getElementById('f_interpretacion').value,
+    controles:document.getElementById('f_controles').value,
+    responsable:document.getElementById('f_responsable').value,
+    sancion:document.getElementById('f_sancion').value,
+    observaciones:document.getElementById('f_observaciones').value,
+    plan:document.getElementById('f_plan').value,
+    proxima:document.getElementById('f_proxima').value,
+    // Preserve existing month values and motivos; don't overwrite with modal
+    meses: (_filaIdx!==null && registros[_filaTopico]?.[_filaIdx]?.meses) || Array(12).fill(''),
+  };
+  // Preserve motivo_mes_N keys if editing
+  if (_filaIdx !== null && registros[_filaTopico]?.[_filaIdx]) {
+    const old = registros[_filaTopico][_filaIdx];
+    MS.forEach((_,i) => { if (old['motivo_mes_'+i]) fila['motivo_mes_'+i] = old['motivo_mes_'+i]; });
+  }
+  if(!registros[_filaTopico]) registros[_filaTopico]=[];
+  if(_filaIdx!==null){ registros[_filaTopico][_filaIdx]=fila; toast('Registro actualizado ✓'); }
+  else { registros[_filaTopico].push(fila); toast('Registro agregado ✓'); }
+  closeModal('mFila');
+  renderResumen();
+  renderDetail(_filaTopico);
+  autoSync();
+}
+function delFila(tid,idx) {
+  if(!confirm('¿Eliminar este registro?'))return;
+  registros[tid].splice(idx,1);
+  renderResumen(); renderDetail(tid);
+  toast('Registro eliminado','error');
+  autoSync();
+}
+
+// ── modals ──
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{ if(e.target===o)o.classList.remove('open'); }));
+
+// ── export ──
+function sheetTopico(wb,id,nombre) {
+  const filas=registros[id]||[];
+  const heads=['Topic','Jerarquía','Nombre de la Norma','Tema','Fecha','Artículo','Contenido del Artículo',
+    'Interpretación del Requisito Legal','Acciones y controles que evidencian el cumplimiento','Responsable','¿Cumple con el requisito legal?',
+    'Observaciones','Plan de Mejora','Cumplimiento',...MESES];
+  const data=[heads,...filas.map(f=>[f.topic,f.jerarquia,f.norma,f.tema,f.fecha,f.articulo,
+    f.contenido,f.interpretacion,f.controles,f.responsable,f.sancion,
+    f.observaciones,f.plan,cumFilaStr(f)||'',...f.meses])];
+  const ws=XLSX.utils.aoa_to_sheet(data);
+  ws['!cols']=heads.map(()=>({wch:22}));
+  XLSX.utils.book_append_sheet(wb,ws,nombre.substring(0,30));
+}
+function exportarExcel() {
+  const wb=XLSX.utils.book_new();
+  const heads=['#','Tópico Legal','Total (%)',...MESES];
+  const data=[heads,...topicos.map((t,i)=>[i+1,t.nombre,avgTopico(t.id)||'',...MS.map((_,mi)=>avgMes(t.id,mi))]),
+    ['','PORCENTAJE DE CUMPLIMIENTO GLOBAL',globalTotal(),...MS.map((_,i)=>globalMes(i))]];
+  const ws=XLSX.utils.aoa_to_sheet(data);
+  XLSX.utils.book_append_sheet(wb,ws,'Seguimiento Global');
+  topicos.forEach(t=>sheetTopico(wb,t.id,t.nombre));
+  XLSX.writeFile(wb,'Matriz_Legal_SSO_2026.xlsx');
+  toast('Excel exportado ✓');
+}
+function exportarExcelDetalle(id) {
+  const t=topicos.find(x=>x.id===id);
+  const wb=XLSX.utils.book_new();
+  sheetTopico(wb,id,t.nombre);
+  XLSX.writeFile(wb,`${t.nombre.replace(/\s+/g,'_')}_SSO_2026.xlsx`);
+  toast('Excel exportado ✓');
+}
+
+// ══════════════════════════════════════════════════════════════
+//  MÓDULO GOOGLE SHEETS — SINCRONIZACIÓN EN TIEMPO REAL
+//  ─────────────────────────────────────────────────────────────
+//  INSTRUCCIONES:
+//  1. Abre tu Google Sheet > Extensiones > Apps Script
+//  2. Pega el código del doGet/doPost que te dé Claude
+//  3. Publica como aplicación web (cualquier usuario)
+//  4. Copia la URL y pégala en SHEETS_URL abajo
+// ══════════════════════════════════════════════════════════════
+
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzO6e8FAqsmzOYp0pSc3wz5cDtrdY81dFvrSx6B36ofB_u-2uKRFNLkWHt1eBm7x9IGcA/exec';
+
+let _pauseAutoLoad = false;
+let _pauseTimer    = null;
+
+// ── Indicador de estado ──
+function setSyncState(state, msg) {
+  const dot   = document.getElementById('syncDot');
+  const label = document.getElementById('syncLabel');
+  dot.className   = 'sync-dot ' + state;           // ok | error | syncing | ''
+  label.textContent = msg;
+}
+
+// ── Cargar datos desde Google Sheets (via script tag para evitar CORS) ──
+function loadFromSheet() {
+  if (!SHEETS_URL) return;
+  if (_pauseAutoLoad) return;
+  setSyncState('syncing', 'Cargando…');
+
+  // Usar script tag dinámico — bypasea CORS completamente
+  const callbackName = '_gsCallback_' + Date.now();
+  const script = document.createElement('script');
+
+  window[callbackName] = function(data) {
+    try {
+      if (data && data.topicos && data.topicos.length > 0) topicos = data.topicos;
+      if (data && data.registros) registros = data.registros;
+      renderResumen();
+      setSyncState('ok', 'Sincronizado');
+      toast('Datos cargados ✓');
+    } catch(e) {
+      setSyncState('ok', 'Listo');
+    } finally {
+      document.getElementById('loadingOverlay').classList.add('hidden');
+      document.head.removeChild(script);
+      delete window[callbackName];
+    }
+  };
+
+  script.onerror = function() {
+    // Si falla, igual mostrar la app
+    renderResumen();
+    setSyncState('ok', 'Listo');
+    document.getElementById('loadingOverlay').classList.add('hidden');
+    document.head.removeChild(script);
+    delete window[callbackName];
+  };
+
+  script.src = SHEETS_URL + '?action=load&callback=' + callbackName;
+  document.head.appendChild(script);
+
+  // Timeout de seguridad
+  setTimeout(() => {
+    if (window[callbackName]) {
+      window[callbackName]({});
+    }
+  }, 8000);
+}
+
+// ── Guardar datos en Google Sheets ──
+// Usa fetch con mode:'no-cors' para enviar POST al Apps Script.
+// no-cors no devuelve respuesta legible, pero SÍ entrega el POST al servidor.
+// El Apps Script debe leer e.postData.contents para obtener el JSON.
+async function saveToSheet() {
+  if (!SHEETS_URL) return;
+  setSyncState('syncing', 'Guardando…');
+  try {
+    const payload = JSON.stringify({ action: 'save', topicos, registros });
+
+    await fetch(SHEETS_URL, {
+      method: 'POST',
+      mode: 'no-cors',          // evita el problema de CORS; no necesitamos leer la respuesta
+      headers: { 'Content-Type': 'text/plain' },
+      body: payload
+    });
+
+    setSyncState('ok', 'Guardado ' + new Date().toLocaleTimeString('es-EC', {hour:'2-digit',minute:'2-digit'}));
+    toast('✓ Guardado en Google Sheets');
+  } catch (e) {
+    setSyncState('error', 'Error al guardar');
+    console.error('[GSheets save]', e);
+    toast('Error al guardar. Revisa la consola.', 'error');
+  }
+}
+
+// Función legacy — ya no se usa, se mantiene por compatibilidad
+function saveChunk(data) {
+  return Promise.resolve();
+}
+
+// ── Sincronización manual (botón ⟳ Sync) ──
+async function syncManual() {
+  if (!SHEETS_URL) {
+    toast('Configura SHEETS_URL en el código primero', 'error');
+    return;
+  }
+  await loadFromSheet();
+}
+
+// ── Auto-sync: se llama después de cada operación ──
+function autoSync() {
+  if (SHEETS_URL) saveToSheet();
+}
+
+// ── Arranque: cargar datos al abrir la página ──
+window.addEventListener('DOMContentLoaded', () => {
+  if (SHEETS_URL) {
+    loadFromSheet();
+    // Opcional: recargar cada 60 segundos para ver cambios de otros usuarios
+    setInterval(loadFromSheet, 60000);
+  } else {
+    setSyncState('', 'Sin conectar');
+  }
+});
+
+
+// ══════════════════════════════════════════════════════════════
+//  PLANTILLA — DESCARGA E IMPORTACIÓN POR TÓPICO
+// ══════════════════════════════════════════════════════════════
+
+const PLANTILLA_HEADS = [
+  'Topic','Jerarquía','Nombre de la Norma','Tema','Fecha','Artículo',
+  'Contenido del Artículo','Interpretación del Requisito Legal',
+  'Acciones y controles que evidencian el cumplimiento','Responsable','¿Cumple con el requisito legal? (SI/NO)',
+  'Observaciones','Plan de Mejora',
+  'ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'
+];
+
+const PLANTILLA_KEYS = [
+  'topic','jerarquia','norma','tema','fecha','articulo',
+  'contenido','interpretacion','controles','responsable','sancion',
+  'observaciones','plan',
+  ...Array.from({length:12},(_,i)=>'mes_'+i)
+];
+
+function descargarPlantilla(id) {
+  const t = topicos.find(x => x.id === id);
+  const wb = XLSX.utils.book_new();
+
+  // ── hoja instrucciones ──
+  const instrData = [
+    ['INSTRUCCIONES DE USO — PLANTILLA MATRIZ LEGAL SSO 2026'],
+    [''],
+    ['1. Rellena las filas a partir de la fila 4 de la hoja "' + t.nombre + '"'],
+    ['2. Columna Jerarquía: Constitución | Tratados y convenios internacionales | Leyes Orgánicas | Leyes Ordinarias | Normas regionales y ordenanzas distritales | Decretos y reglamentos | Ordenanzas | Acuerdos y resoluciones'],
+    ['3. Columna ¿Existe Sanción?: escribe  SI  o  NO'],
+    ['4. Columnas de meses (ENE–DIC): escribe  100%  |  75%  |  0%  |  NA  (o déjalas vacías)'],
+    ['5. NO modifiques la fila 3 (encabezados) ni el nombre de la hoja'],
+    ['6. Guarda el archivo y usa el botón "📤 Importar" en la app para cargarlo'],
+  ];
+  const wsI = XLSX.utils.aoa_to_sheet(instrData);
+  wsI['!cols'] = [{wch:110}];
+  XLSX.utils.book_append_sheet(wb, wsI, 'Instrucciones');
+
+  // ── hoja de datos ──
+  const titleRow  = ['PLANTILLA — ' + t.nombre.toUpperCase() + ' — Matriz Legal SSO 2026'];
+  const emptyRow  = [''];
+  const headRow   = PLANTILLA_HEADS;
+  const exampleRow = [
+    'IESS','Leyes Orgánicas','Ley de Seguridad Social','Afiliación','2024-01-01',
+    'Art. 73','Contenido del artículo...','¿Se cuenta con...?',
+    'Se evidenció que...','Recursos Humanos','SI',
+    'Observación...','Plan de mejora...','2026-12-31',
+    '100%','100%','75%','','','','','','','','',''
+  ];
+
+  const wsD = XLSX.utils.aoa_to_sheet([titleRow, emptyRow, headRow, exampleRow]);
+
+  // ancho de columnas
+  const colW = [22,22,28,22,12,14,42,42,42,18,14,32,32,14,...Array(12).fill(8)];
+  wsD['!cols'] = colW.map(w => ({wch:w}));
+
+  // estilos título
+  const styleTitle = {font:{bold:true,sz:13,color:{rgb:'1A2B45'}},alignment:{horizontal:'center'}};
+  if (!wsD['A1']) wsD['A1'] = {};
+  wsD['A1'].s = styleTitle;
+  wsD['!merges'] = [{s:{r:0,c:0},e:{r:0,c:PLANTILLA_HEADS.length-1}}];
+
+  XLSX.utils.book_append_sheet(wb, wsD, t.nombre.substring(0,31));
+
+  XLSX.writeFile(wb, 'Plantilla_' + t.nombre.replace(/\s+/g,'_') + '_SSO2026.xlsx');
+  toast('Plantilla descargada ✓');
+}
+
+function importarPlantilla(event, id) {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = '';
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const wb = XLSX.read(e.target.result, {type:'array', cellDates:true});
+      const t  = topicos.find(x => x.id === id);
+
+      // Buscar la hoja: primero por nombre del tópico, luego cualquiera que no sea Instrucciones
+      let sheetName = wb.SheetNames.find(n =>
+        n.toLowerCase().includes(t.nombre.toLowerCase().substring(0,8))
+      );
+      if (!sheetName) sheetName = wb.SheetNames.find(n => !n.toLowerCase().includes('instruc'));
+      if (!sheetName) sheetName = wb.SheetNames[0];
+      if (!sheetName) { toast('No se encontró la hoja de datos', 'error'); return; }
+
+      const ws   = wb.Sheets[sheetName];
+      const rows = XLSX.utils.sheet_to_json(ws, {header:1, defval:''});
+
+      // Fila de encabezados: buscar "topic" o "jerarq"
+      let headIdx = rows.findIndex(r =>
+        r.some(c => typeof c === 'string' && (c.toLowerCase().includes('topic') || c.toLowerCase().includes('jerarq')))
+      );
+      if (headIdx < 0) { toast('No se encontró la fila de encabezados en el Excel', 'error'); return; }
+
+      const heads    = rows[headIdx].map(h => (h||'').toString().trim().toLowerCase());
+      const dataRows = rows.slice(headIdx + 1).filter(r =>
+        r.some(c => c !== null && c !== undefined && c !== '')
+      );
+
+      if (!dataRows.length) { toast('La plantilla no contiene datos para importar', 'error'); return; }
+
+      // Normalizar texto: quitar tildes, signos y pasar a minúsculas
+      function norm(s) {
+        return (s||'').toString().toLowerCase()
+          .replace(/[áàä]/g,'a').replace(/[éèë]/g,'e').replace(/[íìï]/g,'i')
+          .replace(/[óòö]/g,'o').replace(/[úùü]/g,'u').replace(/ñ/g,'n')
+          .replace(/[¿?¡!()\[\]]/g,'').trim();
+      }
+      const headsNorm = heads.map(norm);
+      function colOf(keywords) {
+        return headsNorm.findIndex(h => keywords.some(k => h.includes(norm(k))));
+      }
+      // Columnas exactas de la plantilla:
+      // Topic | Jerarquía | Nombre de la Norma | Tema | Fecha | Artículo |
+      // Contenido del Artículo | Interpretación del Requisito Legal |
+      // Acciones y controles que evidencian el cumplimiento | Responsable |
+      // ¿Cumple con el requisito legal? (SI/NO) | Observaciones | Plan de Mejora |
+      const idxMap = {
+        topic:          colOf(['topic','organiz']),
+        jerarquia:      colOf(['jerarqu']),
+        norma:          colOf(['nombre de la norma','norma']),
+        tema:           colOf(['tema']),
+        fecha:          colOf(['fecha']),
+        articulo:       colOf(['articulo']),
+        contenido:      colOf(['contenido del articulo','contenido']),
+        interpretacion: colOf(['interpretacion del requisito','interpretac']),
+        controles:      colOf(['acciones y controles','controles']),
+        responsable:    colOf(['responsable']),
+        sancion:        colOf(['cumple con el requisito','cumple']),
+        observaciones:  colOf(['observaci']),
+        plan:           colOf(['plan de mejora','plan']),
+
+      };
+      const mesIdxs = MS.map(m => headsNorm.findIndex(h => h === m.toLowerCase()));
+
+      function getCell(row, idx) {
+        if (idx < 0 || idx >= row.length) return '';
+        const v = row[idx];
+        if (v === null || v === undefined) return '';
+        if (v instanceof Date) return v.toISOString().substring(0,10);
+        return v.toString().trim();
+      }
+
+      const nuevos = dataRows.map(row => {
+        const f = {};
+        Object.entries(idxMap).forEach(([k, ci]) => { f[k] = getCell(row, ci); });
+        f.meses = mesIdxs.map(ci => {
+          const v = getCell(row, ci).toUpperCase().replace(/\s/g,'');
+          return ['100%','75%','0%','NA'].includes(v) ? v : '';
+        });
+        return f;
+      });
+
+      const prevLen = (registros[id]||[]).length;
+      if (!registros[id]) registros[id] = [];
+
+      if (prevLen > 0) {
+        const opcion = confirm(
+          `El tópico ya tiene ${prevLen} registros.\n\n` +
+          `✅ Aceptar = AGREGAR los ${nuevos.length} nuevos al final\n` +
+          `❌ Cancelar = REEMPLAZAR todo con los ${nuevos.length} importados`
+        );
+        if (opcion) {
+          registros[id] = [...registros[id], ...nuevos];
+        } else {
+          if (!confirm(`¿Confirmas que quieres BORRAR los ${prevLen} registros existentes y reemplazarlos?`)) return;
+          registros[id] = nuevos;
+        }
+      } else {
+        registros[id] = nuevos;
+      }
+
+      // Pausar el auto-reload para que no pise los datos recién importados
+      _pauseAutoLoad = true;
+      clearTimeout(_pauseTimer);
+      _pauseTimer = setTimeout(() => { _pauseAutoLoad = false; }, 15000);
+
+      renderResumen();
+      renderDetail(id);
+      saveToSheet(); // guardar explícitamente
+      toast(`✓ ${nuevos.length} registros importados`);
+    } catch(err) {
+      console.error('[importarPlantilla]', err);
+      toast('Error al leer el archivo: ' + err.message, 'error');
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+// ── init ──
+renderResumen();
+</script>
+</body>
+</html>
